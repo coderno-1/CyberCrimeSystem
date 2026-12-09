@@ -2,6 +2,7 @@ package com.cybercrime.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.cybercrime.DBConnection;
@@ -9,37 +10,55 @@ import com.cybercrime.model.User;
 
 public class UserDAO {
 
+    // Check whether email already exists
+    public boolean emailExists(String email) throws SQLException {
+
+        String sql = "SELECT user_id FROM users WHERE email = ?";
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            if (con == null) {
+                throw new SQLException("Database connection failed!");
+            }
+
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+                ps.setString(1, email);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    return rs.next();
+                }
+            }
+        }
+    }
+
     // Insert User into Database
-    public boolean addUser(User user) {
+    public boolean addUser(User user) throws SQLException {
 
         String sql = "INSERT INTO users "
-                   + "(full_name, email, password, role) "
-                   + "VALUES (?, ?, ?, ?)";
+                + "(full_name, email, password, `role`) "
+                + "VALUES (?, ?, ?, ?)";
 
-        Connection con = DBConnection.getConnection();
+        try (Connection con = DBConnection.getConnection()) {
 
-        if (con == null) {
-            return false;
-        }
+            if (con == null) {
+                throw new SQLException("Database connection failed!");
+            }
 
-        try (con;
-             PreparedStatement ps = con.prepareStatement(sql)) {
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, user.getFullName());
-            ps.setString(2, user.getEmail());
-            ps.setString(3, user.getPassword());
-            ps.setString(4, user.getRole());
+                ps.setString(1, user.getFullName());
+                ps.setString(2, user.getEmail());
+                ps.setString(3, user.getPassword());
+                ps.setString(4, user.getRole());
 
-            int rows = ps.executeUpdate();
+                int rows = ps.executeUpdate();
 
-            return rows > 0;
+                System.out.println("Rows Inserted: " + rows);
 
-        } catch (SQLException e) {
-
-            System.out.println("User Insertion Failed!");
-            e.printStackTrace();
-
-            return false;
+                return rows > 0;
+            }
         }
     }
 }

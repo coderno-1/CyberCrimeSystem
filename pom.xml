@@ -19,16 +19,14 @@
 
     <dependencies>
 
-       <!-- Servlet backend mein HTTP requests aur responses handle karta hai. -->
-        <!-- Servlet API provided by Tomcat 10.1 -->
+        <!-- Servlet API: HTTP requests and responses -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
             <version>6.0.0</version>
             <scope>provided</scope>
         </dependency>
-        
-        <!-- Java application ko MySQL database ke saath communicate karne ke liye JDBC driver deta hai. -->
+
         <!-- MySQL JDBC Driver -->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -36,7 +34,14 @@
             <version>9.4.0</version>
         </dependency>
 
-        <!-- JUnit for testing -->
+        <!-- BCrypt: Secure password hashing -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        <!-- JUnit: Unit Testing -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -47,11 +52,12 @@
     </dependencies>
 
     <build>
+
         <finalName>CyberCrimeSystem</finalName>
 
         <plugins>
-            <!-- plugin Java source code ko compile karta hai. -->
-            <!-- Java compiler configuration -->
+
+            <!-- Java Compiler Configuration -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -61,13 +67,15 @@
                 </configuration>
             </plugin>
 
-            <!-- WAR packaging configuration -->
+            <!-- WAR Packaging Configuration -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
             </plugin>
+
         </plugins>
+
     </build>
 
 </project>
