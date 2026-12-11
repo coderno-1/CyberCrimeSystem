@@ -128,19 +128,16 @@ public class RegisterServlet extends HttpServlet {
 
                 } catch (SQLException e) {
 
-                        // Duplicate email race-condition handling
                         if ("23000".equals(e.getSQLState())) {
-
                                 response.sendRedirect(
                                                 request.getContextPath() + "/register.jsp?error=exists");
-
                                 return;
                         }
 
                         log("Registration database error", e);
 
                         response.sendRedirect(
-                                        request.getContextPath() + "/login.jsp?registered=success");
+                                        request.getContextPath() + "/register.jsp?error=database");
                 }
         }
 }
