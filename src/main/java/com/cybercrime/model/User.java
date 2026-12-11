@@ -4,75 +4,80 @@ import java.sql.Timestamp;
 
 public class User {
 
-  // Private variables (Encapsulation)
-  private int userId;
-  private String fullName;
-  private String email;
-  private String password;
-  private String role;
-  private Timestamp createdAt;
+    // Private variables (Encapsulation)
+    private int userId;
+    private String fullName;
+    private String email;
+    private String password;
+    private String role;
+    private Timestamp createdAt;
 
-  // Parameterized Constructor
-  public User(int userId, String fullName, String email,
-      String password, String role, Timestamp createdAt) {
+    // Default Constructor
+    public User() {
 
-    this.userId = userId;
-    this.fullName = fullName;
-    this.email = email;
-    this.password = password;
-    this.role = role;
-    this.createdAt = createdAt;
-  }
+    }
 
-  // Getters
+    // Parameterized Constructor
+    public User(int userId, String fullName, String email,
+            String password, String role, Timestamp createdAt) {
 
-  public int getUserId() {
-    return userId;
-  }
+        this.userId = userId;
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.createdAt = createdAt;
+    }
 
-  public String getFullName() {
-    return fullName;
-  }
+    // Getters
 
-  public String getEmail() {
-    return email;
-  }
+    public int getUserId() {
+        return userId;
+    }
 
-  public String getPassword() {
-    return password;
-  }
+    public String getFullName() {
+        return fullName;
+    }
 
-  public String getRole() {
-    return role;
-  }
+    public String getEmail() {
+        return email;
+    }
 
-  public Timestamp getCreatedAt() {
-    return createdAt;
-  }
+    public String getPassword() {
+        return password;
+    }
 
-  // Setters
+    public String getRole() {
+        return role;
+    }
 
-  public void setUserId(int userId) {
-    this.userId = userId;
-  }
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
 
-  public void setFullName(String fullName) {
-    this.fullName = fullName;
-  }
+    // Setters
 
-  public void setEmail(String email) {
-    this.email = email;
-  }
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
 
-  public void setPassword(String password) {
-    this.password = password;
-  }
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
 
-  public void setRole(String role) {
-    this.role = role;
-  }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-  public void setCreatedAt(Timestamp createdAt) {
-    this.createdAt = createdAt;
-  }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
 }

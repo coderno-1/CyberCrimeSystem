@@ -61,4 +61,40 @@ public class UserDAO {
             }
         }
     }
+
+    // Get User by Email (Login Authentication)
+    public User getUserByEmail(String email) throws SQLException {
+
+        String sql = "SELECT * FROM users WHERE email = ?";
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            if (con == null) {
+                throw new SQLException("Database connection failed!");
+            }
+
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+                ps.setString(1, email);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+
+                        User user = new User();
+
+                        user.setUserId(rs.getInt("user_id"));
+                        user.setFullName(rs.getString("full_name"));
+                        user.setEmail(rs.getString("email"));
+                        user.setPassword(rs.getString("password"));
+                        user.setRole(rs.getString("role"));
+
+                        return user;
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
 }
