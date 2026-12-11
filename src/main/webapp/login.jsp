@@ -31,22 +31,31 @@
 
                     <div class="card-body p-4">
 
-                        <!-- Error Message -->
+                        <!-- Invalid Login Message -->
                         <% if ("invalid".equals(request.getParameter("error"))) { %>
                             <div class="alert alert-danger">
                                 Invalid email or password!
                             </div>
                         <% } %>
 
+                        <!-- Database Error Message -->
                         <% if ("database".equals(request.getParameter("error"))) { %>
                             <div class="alert alert-danger">
                                 Database error. Please try again later.
                             </div>
                         <% } %>
 
+                        <!-- Registration Success Message -->
                         <% if ("success".equals(request.getParameter("registered"))) { %>
                             <div class="alert alert-success">
                                 Registration successful! Please login.
+                            </div>
+                        <% } %>
+
+                        <!-- Logout Success Message -->
+                        <% if ("success".equals(request.getParameter("logout"))) { %>
+                            <div class="alert alert-success">
+                                You have successfully logged out!
                             </div>
                         <% } %>
 
@@ -54,7 +63,10 @@
                         <form action="login" method="post">
 
                             <div class="mb-3">
-                                <label class="form-label">Email Address</label>
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
 
                                 <input type="email"
                                        name="email"
@@ -62,16 +74,21 @@
                                        maxlength="100"
                                        placeholder="Enter your email"
                                        required>
+
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label">Password</label>
+
+                                <label class="form-label">
+                                    Password
+                                </label>
 
                                 <input type="password"
                                        name="password"
                                        class="form-control"
                                        placeholder="Enter your password"
                                        required>
+
                             </div>
 
                             <button type="submit"
